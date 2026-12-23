@@ -1,0 +1,26 @@
+{
+  "name": "p5-sketches",
+  "version": "1.0.0",
+  "description": "A monorepo of TypeScript and JavaScript p5.js sketches.",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "new": "bash scripts/new-sketch.sh",
+    "build": "node scripts/build-sketches.mjs && node scripts/build-index.mjs",
+    "typecheck": "node scripts/build-sketches.mjs --noEmit",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "p5js",
+    "typescript",
+    "monorepo"
+  ],
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "devDependencies": {
+    "@types/p5": "^1.7.7",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
