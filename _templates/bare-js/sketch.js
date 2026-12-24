@@ -12,3 +12,5 @@ function draw() {
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
 }
+
+Object.assign(globalThis, { setup, draw, windowResized });

@@ -14,3 +14,5 @@ function draw(): void {
   textSize(40);
   text("Hello, world!", width / 2, height / 2);
 }
+
+Object.assign(globalThis, { setup, draw });

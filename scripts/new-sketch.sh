@@ -42,4 +42,12 @@ case "$LANGUAGE" in
     ;;
 esac
 
+node - "$DEST/package.json" "p5-sketch-${YEAR}-${NAME}" <<'NODE'
+const fs = require("node:fs");
+const [file, name] = process.argv.slice(2);
+const config = JSON.parse(fs.readFileSync(file, "utf8"));
+config.name = name;
+fs.writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`);
+NODE
+
 echo "Created $DEST"

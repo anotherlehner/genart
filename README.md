@@ -21,6 +21,22 @@ npm run build
 npm run preview
 ```
 
+To work on a single sketch without starting the top-level Vite server:
+
+```sh
+cd sketches/2026-hello-world
+npm run dev
+npm run build
+npm run typecheck
+npm run preview
+```
+
+`dev` (also available as `watch`) starts Vite in that sketch's directory. Vite
+transpiles TypeScript, hot-reloads the browser, and requires no custom process
+manager. `build` produces a standalone site in the sketch's `dist/` directory;
+`preview` serves that build. Run `npm install` at the repository root first to
+install the shared tooling.
+
 Create a TypeScript sketch:
 
 ```sh
@@ -34,5 +50,9 @@ npm run new -- my-sketch 2026 bare-js
 ```
 
 Sketch folders use `YYYY-<sketchname>/` names and are available at
-`sketches/YYYY-<sketchname>/`. The default template compiles TypeScript into
-`dist/sketch.js` and loads p5.js 1.11.2 in global mode.
+`sketches/YYYY-<sketchname>/`. The default templates load p5.js 2.4.0 and use
+module scripts so Vite can build them normally. The final `Object.assign`
+registers the sketch's lifecycle functions with p5's global mode. Both templates
+include standalone package scripts. From the repository root, a sketch can also
+be targeted by workspace, for example
+`npm run dev --workspace=p5-sketch-2026-hello-world`.

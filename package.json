@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "description": "A monorepo of TypeScript and JavaScript p5.js sketches.",
   "private": true,
+  "workspaces": [
+    "sketches/*"
+  ],
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --config scripts/vite.config.mjs",
     "new": "bash scripts/new-sketch.sh",
-    "build": "node scripts/build-sketches.mjs && node scripts/build-index.mjs",
+    "build": "node scripts/build-index.mjs && vite build --config scripts/vite.config.mjs",
     "typecheck": "node scripts/build-sketches.mjs --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview --config scripts/vite.config.mjs",
+    "test": "node --test scripts/sketch.test.mjs"
   },
   "keywords": [
     "p5js",
@@ -19,7 +23,7 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "devDependencies": {
-    "@types/p5": "^1.7.7",
+    "p5": "^2.4.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
   }
